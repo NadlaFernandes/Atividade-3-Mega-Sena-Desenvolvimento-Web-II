@@ -1,0 +1,31 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model megasena {
+  concurso                                  Int      @id
+  data_do_sorteio                           DateTime @db.Date
+  bola1                                     Int
+  bola2                                     Int
+  bola3                                     Int
+  bola4                                     Int
+  bola5                                     Int
+  bola6                                     Int
+  ganhadores_6_acertos                      Int
+  cidade_uf                                 String?  @db.VarChar(510)
+  rateio_6_acertos                          Decimal  @db.Decimal
+  ganhadores_5_acertos                      Int
+  rateio_5_acertos                          Decimal  @db.Decimal
+  ganhadores_4_acertos                      Int
+  rateio_4_acertos                          Decimal  @db.Decimal
+  acumulado_6_acertos                       Decimal  @db.Decimal
+  arrecadacao_total                         Decimal  @db.Decimal
+  estimativa_premio                         Decimal  @db.Decimal
+  acumulado_sorteio_especial_mega_da_virada Decimal  @db.Decimal
+  observacao                                String?  @db.VarChar(255)
+}

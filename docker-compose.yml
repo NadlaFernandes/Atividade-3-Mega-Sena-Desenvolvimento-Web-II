@@ -1,0 +1,30 @@
+services:
+  postgres:
+    image: postgres:latest
+    container_name: postgres_megasena
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=${DB_USER}
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+      - POSTGRES_DB=${DB_NAME}
+    volumes:
+      - ./database:/docker-entrypoint-initdb.d/
+      - ./MegaSena.csv:/docker-entrypoint-initdb.d/MegaSena.csv
+  server:
+    build: ./server
+    container_name: server_express
+    ports:
+      - "3001:3001"
+    environment:
+      - DATABASE_URL=postgresql://${DB_USER}:${DB_PASSWORD}@postgres:5432/${DB_NAME}?schema=public
+    depends_on:
+      - postgres
+
+  front:
+    build: ./front
+    container_name: front_react
+    ports:
+      - "3010:3010"
+    depends_on:
+      - server
